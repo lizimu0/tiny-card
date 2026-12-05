@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>一张小卡片</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4efe6;
+      --ink: #1c1915;
+      --muted: #6b6258;
+      --card: #fffdf8;
+      --line: #e6ddd0;
+      --accent: #c45c26;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #161411;
+        --ink: #f3ece3;
+        --muted: #a89d90;
+        --card: #221e19;
+        --line: #3a332c;
+        --accent: #e8894a;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(circle at 20% 10%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 40%),
+        var(--bg);
+      color: var(--ink);
+    }
+    main {
+      width: min(420px, calc(100% - 32px));
+      padding: 28px 26px 22px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.08);
+    }
+    p.kicker {
+      margin: 0 0 8px;
+      letter-spacing: 0.18em;
+      font-size: 12px;
+      color: var(--accent);
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      font-weight: 650;
+    }
+    p.note {
+      margin: 0 0 22px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    time {
+      display: block;
+      font-variant-numeric: tabular-nums;
+      font-size: 34px;
+      letter-spacing: 0.04em;
+      margin-bottom: 18px;
+    }
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: var(--bg);
+      font: inherit;
+      cursor: pointer;
+    }
+    button:hover { opacity: 0.88; }
+    #msg {
+      min-height: 1.4em;
+      margin: 14px 0 0;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="kicker">HELLO</p>
+    <h1>一张很小的页面</h1>
+    <p class="note">打开就能看，没有依赖。点一下按钮，换一句问候。</p>
+    <time id="clock">--:--:--</time>
+    <button type="button" id="next">换一句</button>
+    <p id="msg">今天也适合写一点小东西。</p>
+  </main>
+  <script>
+    const lines = [
+      "今天也适合写一点小东西。",
+      "代码能跑，就已经很好。",
+      "先做出来，再慢慢改。",
+      "休息一下也算进度。"
+    ];
+    let i = 0;
+    const msg = document.getElementById("msg");
+    const clock = document.getElementById("clock");
+
+    document.getElementById("next").addEventListener("click", () => {
+      i = (i + 1) % lines.length;
+      msg.textContent = lines[i];
+    });
+
+    const tick = () => {
+      clock.textContent = new Date().toLocaleTimeString("zh-CN", { hour12: false });
+    };
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
